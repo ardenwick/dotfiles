@@ -604,3 +604,15 @@ export -f \
         source $f
     done
 }
+
+
+export PS1="$PS1\[\e]7;CurrentDir="'$(pwd)\a\]'
+
+[ -f ~/.devenv ] && source ~/.devenv || :
+
+SSH_SRC=$(echo $SSH_CONNECTION | awk '{print$1}')
+export https_proxy=http://$SSH_SRC:7890 http_proxy=http://$SSH_SRC:7890 all_proxy=socks5://$SSH_SRC:7890
+export HTTPS_PROXY=http://$SSH_SRC:7890 HTTP_PROXY=http://$SSH_SRC:7890 ALL_PROXY=socks5://$SSH_SRC:7890
+export NO_PROXY=localhost,127.0.0.1,::1,10.0.0.0/8,192.168.0.0/16
+export no_proxy=localhost,127.0.0.1,::1,10.0.0.0/8,192.168.0.0/16
+
