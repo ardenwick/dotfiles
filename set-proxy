@@ -1,2 +1,6 @@
-export https_proxy=http://10.10.8.45:7890
-export http_proxy=http://10.10.8.45:7890
+IP=$1 PORT=$2
+[ -z "$IP" ] && IP=$(echo $SSH_CONNECTION | awk '{print$1}')
+[ -z "$PORT" ] && PORT=7890
+export https_proxy=http://$IP:$PORT http_proxy=http://$IP:$PORT all_proxy=socks5://$IP:$PORT
+export HTTPS_PROXY=http://$IP:$PORT HTTP_PROXY=http://$IP:$PORT ALL_PROXY=socks5://$IP:$PORT
+export WS_PROXY=http://$IP:$PORT WSS_PROXY=http://$IP:$PORT
