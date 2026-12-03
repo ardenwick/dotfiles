@@ -1,7 +1,10 @@
 - clean: ['~']
 
 - link:
-    /set-proxy:
+    ~/unset-proxy:
+      path: unset-proxy
+      force: true
+    ~/set-proxy:
       path: set-proxy
       force: true
     ~/.bashrc:
