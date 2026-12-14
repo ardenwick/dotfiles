@@ -587,6 +587,13 @@ function update_dotfiles() {
     done
 }
 
+# 默认进入 main session
+alias tm='tmux new-session -A -s main'
+
+# 快速新建 session
+tn() {
+    tmux new-session -s "${1:-$(date +%Y%m%d-%H%M%S)}"
+}
 
 export -f \
     calc \
@@ -595,7 +602,8 @@ export -f \
     d_retag \
     find_container_by_pid \
     d_search_containers \
-    blanklined
+    blanklined \
+    tn
 
 
 # other scripts
