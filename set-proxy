@@ -1,6 +1,11 @@
 IP=$1 PORT=$2
-[ -z "$IP" ] && IP=$(echo $SSH_CONNECTION | awk '{print$1}')
+[ -z "$IP" ] && IP=$(echo ${SSH_CONNECTION:-'127.0.0.1'} | awk '{print$1}')
 [ -z "$PORT" ] && PORT=7890
-export https_proxy=http://$IP:$PORT http_proxy=http://$IP:$PORT all_proxy=socks5://$IP:$PORT
-export HTTPS_PROXY=http://$IP:$PORT HTTP_PROXY=http://$IP:$PORT ALL_PROXY=socks5://$IP:$PORT
-export WS_PROXY=http://$IP:$PORT WSS_PROXY=http://$IP:$PORT
+
+export https_proxy=http://$IP:$PORT \
+        http_proxy=http://$IP:$PORT \
+        all_proxy=socks5://$IP:$PORT
+export no_proxy=localhost,127.0.0.1,::1,10.0.0.0/8,192.168.0.0/16
+
+export HTTPS_PROXY=$https_proxy HTTP_PROXY=$http_proxy ALL_PROXY=$all_proxy
+export NO_PROXY=$no_proxy
