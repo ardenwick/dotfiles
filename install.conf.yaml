@@ -22,6 +22,6 @@
     ~/.emacs:
       path: emacs
       force: true
-    /usr/share/bash-completion/complete_alias:
+    ~/.local/share/bash-completion/complete_alias:
       path: complete-alias/complete_alias
       force: true
