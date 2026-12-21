@@ -168,15 +168,14 @@ function calc(){
         expressions='0'
     fi
 
-    cat <<-EOF | bc -l | sed 's|^\(-*\)\.|\10.|'
-	obase=${ob};
-	ibase=${ib};
-	scale=${scale};
-	x=${expressions};
-	x;
-	EOF
+    echo "
+    obase=${ob};
+    ibase=${ib};
+    scale=${scale};
+    ${expressions};
+    " \
+    | bc -l | sed 's|^\(-*\)\.|\10.|'
 }
-
 
 # completion functions
 
